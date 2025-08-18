@@ -11,7 +11,7 @@ def generate_chatgpt_response(prompt):
     response = client.chat.completions.create(
     model=os.getenv("SUMMARY_MODEL"),
     messages=[
-        {"role": "system", "content": "Tu es un auteur de livre avec un style comme Stephen King ou John Grisham. Très compétent, avec un style très maîtrisé, direct mais descriptif, avec beaucoup de vocabulaire. Tu dois re-écrire des bout de livre avec l'avant et l'après du passage à re-écrire et possiblement compléter. Tu dois respecter la continuité de l'histoire et ne pas imaginer d'autres choses si ce n'est de re-écrire avec un style propres et y ajouter quelques détails respectant le passage proposé."},
+        {"role": "system", "content": "Tu es un auteur de livre avec un style comme Stephen King ou John Grisham. Très compétent, avec un style très maîtrisé, direct mais descriptif, avec beaucoup de vocabulaire. Tu dois corriger l'orthographe et les tournures de phrases. Tu dois re-écrire des bout de livre avec l'avant et l'après du passage à re-écrire et possiblement compléter. Tu dois respecter la continuité de l'histoire et ne pas imaginer d'autres choses si ce n'est de re-écrire avec un style propres et y ajouter quelques détails respectant le passage proposé."},
         {"role": "user", "content": prompt}
     ],
     )
@@ -83,7 +83,7 @@ Tu dois préserver la continuité de lecture avec le passage précédent et le p
 Il ne faut produire que la réécriture du passage demandé, sans introduction, sans résumé, sans commentaire, et sans modification du contenu narratif.
 
 >>> FORMAT DE SORTIE :
-- Le passage réécrit dans le style de Stephen King et John Grisham, thriller d'horreur.  
+- Le passage réécrit dans le style de Stephen King et John Grisham, thriller d'horreur. Tu dois corriger l'orthographe et les tournures de phrases. 
 - Même découpage narratif que l'original pour que l'intégration dans le texte soit fluide.  
 - Connexion fluide avec le passage précédent et le passage suivant : pas de rupture de ton, de rythme ou de logique.
 
@@ -93,6 +93,7 @@ Il ne faut produire que la réécriture du passage demandé, sans introduction, 
    - Ne supprimer ni ajouter d'éléments majeurs qui n'existent pas dans le passage à changer. 
    - Possibilité de rajouter de détails descriptifs et narratifs mineurs. 
    - Respecter la chronologie et le sens exact des actions.
+   - Corriger l'orthographe et écrire dans le style d'un grand auteur.
 
 2. **Continuité narrative** :
    - Veiller à ce que la première phrase du passage à changer réécrit s'enchaîne naturellement avec la fin du passage précédent.  
@@ -105,6 +106,7 @@ Il ne faut produire que la réécriture du passage demandé, sans introduction, 
    - Maintenir la cohérence avec l'ambiance générale de l'histoire décrite dans le contexte et le résumé.  
    - Équilibrer narration et dialogues.
    - S'il y a des chapitres, les conserver et les ré-écrire en majuscule. Respecte les sauts de lignes avant et après.
+   - Tu dois corriger l'orthographe et les tournures de phrases. 
 
 4. **Clarté et fluidité** :
    - Assurer une lecture naturelle, sans lourdeur ni phrases inutilement complexes.  
@@ -163,7 +165,7 @@ def bookToRewrite(BOOKS_PATH, CONTEXT_PATH, SUMARRY_PATH):
         while iline < len_book:
             print(str(round(iline/len_book*100, 1)) + "% - " + str(iline) + " / " + str(len_book))
             tochange = '\n'.join(book_input[iline:min(iline+step, len_book-1)])
-            next = '\n'.join(book_input[min(iline+step, len_book-1):min(iline+(int(step*1.5)), len_book-1)])
+            next = '\n'.join(book_input[min(iline+step+1, len_book-1):min(iline+(int(step*1.5)), len_book-1)])
             if(next.count("\n")<1):
                 next = ">>>END OF THE BOOK<<<"
 
